@@ -1,50 +1,58 @@
-﻿@page "/winkel"
+﻿
+@page "/winkel"
 @rendermode InteractiveServer
 @using Winkeltje.Components.Pages
+@using System.Linq
 
-<h1>Mijn webshop</h1>
+<PageTitle>Winkeltje</PageTitle>
 
-<h2>Producten</h2>
+<div class="shop-container">
 
-@foreach (Product product in producten)
-{
-    <div>
-        <h3>@product.Naam</h3>
-        <p>Prijs: @product.Prijs.ToString("C", new System.Globalization.CultureInfo("nl-BE"))</p>
-        <p>@product.Beschrijving</p>
+    <header class="shop-header">
+        <p class="shop-label">WINKELTJE STORE</p>
+        <h1>Technologie. Op zijn best.</h1>
+        <p>Ontdek onze producten en vind wat bij jou past.</p>
+    </header>
 
-        <img src="@product.Afbeelding" alt="@product.Naam" width="200" />
+    <div class="shop-layout">
 
-        <p>Voorraad: @product.Voorraad stuks</p>
+        <section class="products-section">
+            <ProductLijst Producten="producten"
+                          OnProductGeselecteerd="SelecteerProduct" />
+        </section>
 
-        <button @onclick="@(() => VoegToe(product))"
-                disabled="@(product.Voorraad <= 0)">
-            Toevoegen aan winkelmandje
-        </button>
+        <section class="detail-section">
+            <h2>Productdetails</h2>
+
+            @if (geselecteerdProduct is not null)
+            {
+                <ProductDetail Product="geselecteerdProduct"
+                               OnToevoegen="VoegToe" />
+            }
+            else
+            {
+                <div class="empty-detail">
+                    <p>Selecteer een product om de details te bekijken.</p>
+                </div>
+            }
+        </section>
+
     </div>
-}
 
-<h2>Winkelmandje</h2>
+    <section class="cart-section">
+        <Winkelmand Items="winkelmand"
+                    OnVerwijder="VerwijderUitWinkelmand" />
+    </section>
 
-@if (winkelmand.Count == 0)
-{
-    <p>Je winkelmandje is nog leeg.</p>
-}
-else
-{
-    @foreach (WinkelmandItem item in winkelmand)
-    {
-        <p>
-            @item.Product.Naam -
-            Aantal: @item.Aantal -
-            Subtotaal: @((item.Product.Prijs * item.Aantal).ToString("C", new System.Globalization.CultureInfo("nl-BE")))
-        </p>
-    }
+    <footer class="shop-footer">
+        <p>Winkeltje Store · Technologie voor iedereen.</p>
+    </footer>
 
-    <h3>Totaal: @BerekenTotaal().ToString("C", new System.Globalization.CultureInfo("nl-BE"))</h3>
-}
+</div>
 
 @code {
+    private Product? geselecteerdProduct;
+
     private List<WinkelmandItem> winkelmand = new List<WinkelmandItem>();
 
     private List<Product> producten = new List<Product>
@@ -53,66 +61,73 @@ else
         {
             Id = 1,
             Naam = "Draadloze muis",
-            Beschrijving = "Ergonomische draadloze muis met een usb aansluiting voor uw laptop of pc.",
+            Beschrijving = "Comfortabele draadloze muis.",
             Prijs = 19.95m,
-            Voorraad = 2,
+            Voorraad = 5,
             Afbeelding = "images/muis.jpg"
         },
         new Product
         {
             Id = 2,
-            Naam = "Mechanical keyboard",
-            Beschrijving = "Mechanisch toetsenbord (qwerty) met rgb",
-            Prijs = 79.95m,
-            Voorraad = 5,
+            Naam = "Toetsenbord",
+            Beschrijving = "Mechanisch toetsenbord.",
+            Prijs = 49.95m,
+            Voorraad = 3,
             Afbeelding = "images/keyboard.jpg"
         },
         new Product
         {
             Id = 3,
-            Naam = "144Hz monitor",
-            Beschrijving = "Full ultra HD-monitor met 144Hz.",
-            Prijs = 149.95m,
-            Voorraad = 20,
+            Naam = "Monitor",
+            Beschrijving = "24 inch Full HD-monitor.",
+            Prijs = 199.00m,
+            Voorraad = 2,
             Afbeelding = "images/monitor.jpg"
         }
     };
 
+    private void SelecteerProduct(Product product)
+    {
+        geselecteerdProduct = product;
+    }
+
     private void VoegToe(Product product)
     {
-        WinkelmandItem item = winkelmand.Find(x => x.Product.Id == product.Id);
-
         if (product.Voorraad <= 0)
         {
             return;
         }
 
-        if (item == null)
+        WinkelmandItem? item = winkelmand.FirstOrDefault(
+            i => i.Product.Id == product.Id);
+
+        if (item is null)
         {
             winkelmand.Add(new WinkelmandItem
             {
                 Product = product,
                 Aantal = 1
             });
-
-            product.Voorraad--;
         }
         else
         {
             item.Aantal++;
-            product.Voorraad--;
         }
+
+        product.Voorraad--;
     }
 
-    private decimal BerekenTotaal()
+    private void VerwijderUitWinkelmand(WinkelmandItem item)
     {
-        decimal totaal = 0;
+        item.Product.Voorraad++;
 
-        foreach (WinkelmandItem item in winkelmand)
+        if (item.Aantal > 1)
         {
-            totaal += item.Product.Prijs * item.Aantal;
+            item.Aantal--;
         }
-
-        return totaal;
+        else
+        {
+            winkelmand.Remove(item);
+        }
     }
 }

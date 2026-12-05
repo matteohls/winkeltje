@@ -1,0 +1,33 @@
+﻿
+@using Winkeltje.Components.Pages
+
+<div class="product-detail">
+
+    <img src="@Product.Afbeelding" alt="@Product.Naam" />
+
+    <h2>@Product.Naam</h2>
+
+    <p>@Product.Beschrijving</p>
+
+    <p class="detail-price">
+        @Product.Prijs.ToString("C")
+    </p>
+
+    <p class="product-stock">
+        Voorraad: @Product.Voorraad stuks
+    </p>
+
+    <button @onclick="() => OnToevoegen.InvokeAsync(Product)"
+            disabled="@(Product.Voorraad <= 0)">
+        @(Product.Voorraad > 0 ? "Toevoegen aan winkelmandje" : "Uitverkocht")
+    </button>
+
+</div>
+
+@code {
+    [Parameter]
+    public Product Product { get; set; } = new Product();
+
+    [Parameter]
+    public EventCallback<Product> OnToevoegen { get; set; }
+}

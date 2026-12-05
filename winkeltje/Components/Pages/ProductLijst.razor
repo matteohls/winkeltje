@@ -1,23 +1,34 @@
-﻿@using Winkeltje.Components.Pages
+﻿
+@using Winkeltje.Components.Pages
 
-<h2>Producten</h2>
+<h2>Onze producten</h2>
 
-@foreach (Product product in Producten)
-{
-    <div>
-        <img src="@product.Afbeelding" alt="@product.Naam" width="150" />
+<div class="product-grid">
 
-        <h3>@product.Naam</h3>
+    @foreach (Product product in Producten)
+    {
+        <div class="product-card">
 
-        <p>Prijs: @product.Prijs.ToString("C")</p>
+            <img src="@product.Afbeelding" alt="@product.Naam" />
 
-        <p>Voorraad: @product.Voorraad stuks</p>
+            <h3>@product.Naam</h3>
 
-        <button @onclick="() => OnProductGeselecteerd.InvokeAsync(product)">
-            Bekijk product
-        </button>
-    </div>
-}
+            <p class="product-price">
+                @product.Prijs.ToString("C")
+            </p>
+
+            <p class="product-stock">
+                Voorraad: @product.Voorraad stuks
+            </p>
+
+            <button @onclick="() => OnProductGeselecteerd.InvokeAsync(product)">
+                Bekijk product
+            </button>
+
+        </div>
+    }
+
+</div>
 
 @code {
     [Parameter]
@@ -25,4 +36,4 @@
 
     [Parameter]
     public EventCallback<Product> OnProductGeselecteerd { get; set; }
-}   
+}

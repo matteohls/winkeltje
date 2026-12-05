@@ -1,0 +1,61 @@
+﻿
+@using Winkeltje.Components.Pages
+@using System.Linq
+
+<div class="cart-container">
+
+    <h2>Je winkelmandje</h2>
+
+    @if (Items.Count == 0)
+    {
+        <div class="empty-cart">
+            <p>Je winkelmandje is nog leeg.</p>
+            <p>Ontdek onze producten en voeg iets toe!</p>
+        </div>
+    }
+    else
+    {
+        @foreach (WinkelmandItem item in Items)
+        {
+            <div class="cart-item">
+
+                <div class="cart-product">
+                    <strong>@item.Product.Naam</strong>
+                    <p>@item.Aantal × @item.Product.Prijs.ToString("C")</p>
+                </div>
+
+                <div class="cart-subtotal">
+                    @((item.Aantal * item.Product.Prijs).ToString("C"))
+                </div>
+
+                <button class="remove-button"
+                        @onclick="() => OnVerwijder.InvokeAsync(item)">
+                    Verwijder 1
+                </button>
+
+            </div>
+        }
+
+        <div class="cart-total">
+            <span>Totaal</span>
+            <strong>@Totaal.ToString("C")</strong>
+        </div>
+    }
+
+</div>
+
+@code {
+    [Parameter]
+    public List<WinkelmandItem> Items { get; set; } = new List<WinkelmandItem>();
+
+    [Parameter]
+    public EventCallback<WinkelmandItem> OnVerwijder { get; set; }
+
+    private decimal Totaal
+    {
+        get
+        {
+            return Items.Sum(i => i.Aantal * i.Product.Prijs);
+        }
+    }
+}
