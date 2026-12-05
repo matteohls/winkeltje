@@ -1,0 +1,14 @@
+C:\Users\hesse\source\repos\Input-of-data\Input-of-data\bin\Debug\net8.0\Input-of-data.exe
+C:\Users\hesse\source\repos\Input-of-data\Input-of-data\bin\Debug\net8.0\Input-of-data.deps.json
+C:\Users\hesse\source\repos\Input-of-data\Input-of-data\bin\Debug\net8.0\Input-of-data.runtimeconfig.json
+C:\Users\hesse\source\repos\Input-of-data\Input-of-data\bin\Debug\net8.0\Input-of-data.dll
+C:\Users\hesse\source\repos\Input-of-data\Input-of-data\bin\Debug\net8.0\Input-of-data.pdb
+C:\Users\hesse\source\repos\Input-of-data\Input-of-data\obj\Debug\net8.0\Input-of-data.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\hesse\source\repos\Input-of-data\Input-of-data\obj\Debug\net8.0\Input-of-data.AssemblyInfoInputs.cache
+C:\Users\hesse\source\repos\Input-of-data\Input-of-data\obj\Debug\net8.0\Input-of-data.AssemblyInfo.cs
+C:\Users\hesse\source\repos\Input-of-data\Input-of-data\obj\Debug\net8.0\Input-of-data.csproj.CoreCompileInputs.cache
+C:\Users\hesse\source\repos\Input-of-data\Input-of-data\obj\Debug\net8.0\Input-of-data.dll
+C:\Users\hesse\source\repos\Input-of-data\Input-of-data\obj\Debug\net8.0\refint\Input-of-data.dll
+C:\Users\hesse\source\repos\Input-of-data\Input-of-data\obj\Debug\net8.0\Input-of-data.pdb
+C:\Users\hesse\source\repos\Input-of-data\Input-of-data\obj\Debug\net8.0\Input-of-data.genruntimeconfig.cache
+C:\Users\hesse\source\repos\Input-of-data\Input-of-data\obj\Debug\net8.0\ref\Input-of-data.dll

@@ -1,0 +1,41 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\hesse\\source\\repos\\7. Equation operators\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{27148F38-3277-4A2E-9FC5-143A580676BF}|7. Equation operators\\7. Equation operators.csproj|c:\\users\\hesse\\source\\repos\\7. equation operators\\7. equation operators\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{27148F38-3277-4A2E-9FC5-143A580676BF}|7. Equation operators\\7. Equation operators.csproj|solutionrelative:7. equation operators\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\hesse\\source\\repos\\7. Equation operators\\7. Equation operators\\Program.cs",
+              "RelativeDocumentMoniker": "7. Equation operators\\Program.cs",
+              "ToolTip": "C:\\Users\\hesse\\source\\repos\\7. Equation operators\\7. Equation operators\\Program.cs",
+              "RelativeToolTip": "7. Equation operators\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-08T12:00:43.196Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{56df62a4-05a3-4e5b-aa1a-99371ccfb997}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

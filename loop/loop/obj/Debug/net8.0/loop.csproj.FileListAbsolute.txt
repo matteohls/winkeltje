@@ -1,0 +1,14 @@
+C:\Users\hesse\source\repos\loop\loop\bin\Debug\net8.0\loop.exe
+C:\Users\hesse\source\repos\loop\loop\bin\Debug\net8.0\loop.deps.json
+C:\Users\hesse\source\repos\loop\loop\bin\Debug\net8.0\loop.runtimeconfig.json
+C:\Users\hesse\source\repos\loop\loop\bin\Debug\net8.0\loop.dll
+C:\Users\hesse\source\repos\loop\loop\bin\Debug\net8.0\loop.pdb
+C:\Users\hesse\source\repos\loop\loop\obj\Debug\net8.0\loop.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\hesse\source\repos\loop\loop\obj\Debug\net8.0\loop.AssemblyInfoInputs.cache
+C:\Users\hesse\source\repos\loop\loop\obj\Debug\net8.0\loop.AssemblyInfo.cs
+C:\Users\hesse\source\repos\loop\loop\obj\Debug\net8.0\loop.csproj.CoreCompileInputs.cache
+C:\Users\hesse\source\repos\loop\loop\obj\Debug\net8.0\loop.dll
+C:\Users\hesse\source\repos\loop\loop\obj\Debug\net8.0\refint\loop.dll
+C:\Users\hesse\source\repos\loop\loop\obj\Debug\net8.0\loop.pdb
+C:\Users\hesse\source\repos\loop\loop\obj\Debug\net8.0\loop.genruntimeconfig.cache
+C:\Users\hesse\source\repos\loop\loop\obj\Debug\net8.0\ref\loop.dll

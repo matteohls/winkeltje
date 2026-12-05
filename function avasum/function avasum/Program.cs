@@ -1,0 +1,1 @@
+﻿Console.WriteLine("Geef me een getal");
